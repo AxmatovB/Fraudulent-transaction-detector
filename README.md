@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Fraudulent Transaction Detector — kredit karta firibgarligini aniqlash" width="100%">
+  <img src="docs/images/banner.png" alt="Fraudulent Transaction Detector — kredit karta firibgarligini aniqlash" width="100%">
+</p>
+
+<p align="center">
+  <b>O'zbekcha</b> · <a href="README.ru.md">Русский</a>
 </p>
 
 <p align="center">
@@ -27,7 +31,7 @@ Kredit karta tranzaksiyalarida firibgarlikni (fraud) aniqlovchi o'quv loyihasi. 
 
 ## Natijalar
 
-Quyidagi raqamlar shu repodagi kodni [Kaggle creditcard.csv](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) ustida ishga tushirib o'lchangan (2026-12-18, Python 3.12):
+Quyidagi raqamlar shu repodagi kodni [Kaggle creditcard.csv](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) ustida ishga tushirib o'lchangan (Python 3.12, oxirgi marta 2026-12-21 da tekshirildi):
 
 `python fraud_detection.py --headless` · test ulushi 20% (stratified) · `random_state=42` · SMOTE faqat train qismiga · threshold 0.5
 
@@ -45,17 +49,17 @@ Test to'plami: 56,962 tranzaksiya, shundan 98 tasi fraud.
 
 Accuracy jadvalda yo'q, chunki bu datasetda u aldamchi: hamma tranzaksiyani "normal" deb aytgan model ham 99.83% accuracy oladi.
 
-<p align="center"><img src="docs/images/05_all_models_comparison.png" alt="Barcha modellar taqqoslamasi" width="100%"></p>
-<p align="center"><img src="docs/images/07_confusion_matrices.png" alt="Barcha modellar confusion matrix" width="100%"></p>
-<p align="center"><img src="docs/images/06_roc_curves.png" alt="ROC va Precision-Recall egri chiziqlari" width="100%"></p>
+<p align="center"><img src="docs/images/charts/05_all_models_comparison.png" alt="Barcha modellar taqqoslamasi" width="100%"></p>
+<p align="center"><img src="docs/images/charts/07_confusion_matrices.png" alt="Barcha modellar confusion matrix" width="100%"></p>
+<p align="center"><img src="docs/images/charts/06_roc_curves.png" alt="ROC va Precision-Recall egri chiziqlari" width="100%"></p>
 
 <details>
 <summary>Boshqa grafiklar</summary>
 
-<p align="center"><img src="docs/images/01_dataset_overview.png" alt="Dataset umumiy ko'rinishi" width="100%"></p>
-<p align="center"><img src="docs/images/04_smote_comparison.png" alt="SMOTE oldin va keyin" width="100%"></p>
-<p align="center"><img src="docs/images/08_feature_importance.png" alt="Feature importance" width="100%"></p>
-<p align="center"><img src="docs/images/10_final_summary.png" alt="Yakuniy xulosa" width="100%"></p>
+<p align="center"><img src="docs/images/charts/01_dataset_overview.png" alt="Dataset umumiy ko'rinishi" width="100%"></p>
+<p align="center"><img src="docs/images/charts/04_smote_comparison.png" alt="SMOTE oldin va keyin" width="100%"></p>
+<p align="center"><img src="docs/images/charts/08_feature_importance.png" alt="Feature importance" width="100%"></p>
+<p align="center"><img src="docs/images/charts/10_final_summary.png" alt="Yakuniy xulosa" width="100%"></p>
 
 </details>
 
@@ -63,7 +67,7 @@ Accuracy jadvalda yo'q, chunki bu datasetda u aldamchi: hamma tranzaksiyani "nor
 
 | Asosiy oyna | Galereya | Real Test |
 |---|---|---|
-| <img src="docs/images/gui-done.png" alt="Asosiy oyna"> | <img src="docs/images/gui-gallery.png" alt="Galereya"> | <img src="docs/images/gui-realtest.png" alt="Real Test"> |
+| <img src="docs/images/gui/done.png" alt="Asosiy oyna"> | <img src="docs/images/gui/gallery.png" alt="Galereya"> | <img src="docs/images/gui/realtest.png" alt="Real Test"> |
 
 Skrinshotlar Linux'da olingan, shuning uchun shrift va ranglar Windows yoki macOS'dagidan biroz farq qilishi mumkin.
 
@@ -127,6 +131,8 @@ python fraud_detection.py --headless --csv path/to/creditcard.csv --out natijala
 python fraud_detection.py --headless --models XGBoost LightGBM --no-smote --test-size 0.3
 ```
 
+`python fraud_detection.py` o'rniga `python -m fraud_detector` ham yozish mumkin, parametrlar bir xil.
+
 Natijalar standart holatda `results/` papkasiga yoziladi (`--out` yoki `FRAUD_OUTPUT_DIR` bilan o'zgartiriladi):
 
 | Fayl | Mazmuni |
@@ -160,23 +166,24 @@ Bu kompyuterda `--headless` to'liq tahlil taxminan 80 soniya oldi. Vaqt protsess
 
 ```
 Fraudulent-transaction-detector/
-├── fraud_detection.py        # ishga tushirish: GUI yoki --headless
-├── fraud_detector/
-│   ├── config.py             # ranglar, model nomlari, papkalar
-│   ├── core.py               # o'qish, bo'lish, SMOTE, modellar, metrikalar
-│   ├── plots.py              # 10 ta grafik va matnli xulosa
-│   ├── cli.py                # oynasiz tahlil
-│   └── gui/
-│       ├── app.py            # asosiy oyna
-│       ├── gallery.py        # grafiklar galereyasi
-│       └── real_test.py      # tranzaksiyani tekshirish oynasi
-├── tests/test_pipeline.py    # tezkor testlar (sun'iy ma'lumotda)
-├── data/README.md            # creditcard.csv shu yerga qo'yiladi
-├── docs/images/              # README rasmlari
-├── assets/                   # banner va uni yaratuvchi skript
+├── fraud_detection.py      # ishga tushirish: GUI yoki --headless
+├── fraud_detector/         # dastur kodi
+│   ├── config.py           # model nomlari, random_state, papkalar
+│   ├── theme.py            # ranglar va grafik uslubi
+│   ├── data.py             # o'qish, train/test, miqyoslash, SMOTE
+│   ├── models.py           # 5 model, baholash, g'olibni tanlash
+│   ├── pipeline.py         # oynasiz to'liq tahlil
+│   ├── reports/            # 10 ta grafik va matnli xulosa
+│   └── gui/                # asosiy oyna, galereya, Real Test
+├── tests/                  # testlar (sun'iy ma'lumotda)
+├── scripts/make_banner.py  # bannerni qayta yaratish
+├── data/                   # creditcard.csv shu yerga qo'yiladi
+├── docs/                   # STRUCTURE.md va README rasmlari
 ├── requirements.txt
 └── LICENSE
 ```
+
+Har bir fayl nima qilishi, ma'lumot qaysi yo'ldan o'tishi va yangi model yoki grafik qo'shish uchun qaysi faylni o'zgartirish kerakligi [docs/STRUCTURE.md](docs/STRUCTURE.md) da yozilgan.
 
 ## Dataset
 
@@ -203,6 +210,14 @@ python -m unittest discover -s tests -v
 Testlar sun'iy ma'lumotda bir necha soniyada ishlaydi, haqiqiy dataset kerak emas. Ular scaler faqat train'ga o'rgatilishini, SMOTE'dan keyin ikki marta og'irlik berilmasligini, noto'g'ri CSV rad etilishini va to'liq tahlil 10 ta grafik yaratishini tekshiradi.
 
 ## O'zgarishlar
+
+**v2.1 (2026-12-21)**
+
+- Kod mavzular bo'yicha ajratildi: `data.py`, `models.py`, `theme.py`, `reports/` (grafiklar), `pipeline.py`.
+- `python -m fraud_detector` bilan ishga tushirish qo'shildi.
+- Testlar `test_data.py`, `test_models.py` va `test_pipeline.py` ga bo'lindi.
+- README rasmlari `docs/images/` ichida `charts/` va `gui/` papkalariga joylandi, banner yangilandi.
+- [docs/STRUCTURE.md](docs/STRUCTURE.md) va ruscha [README.ru.md](README.ru.md) qo'shildi.
 
 **v2.0 (2026-12-18)**
 

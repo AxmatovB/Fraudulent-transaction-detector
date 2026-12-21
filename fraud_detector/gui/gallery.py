@@ -4,11 +4,11 @@ from pathlib import Path
 
 from PIL import Image, ImageTk
 
-from ..config import (
+from ..theme import (
     BG_DARK, BG_CARD, BG_BORDER, ACCENT_BLUE, ACCENT_GREEN, ACCENT_RED,
     ACCENT_YELL, TEXT_MAIN, TEXT_MUTED, TEXT_WHITE,
 )
-from ..plots import PLOT_FILES
+from ..reports import PLOT_FILES
 
 
 class GalleryWindow:

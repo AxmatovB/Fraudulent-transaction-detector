@@ -5,11 +5,11 @@ from tkinter import ttk, messagebox
 
 import pandas as pd
 
-from ..config import (
+from ..theme import (
     BG_DARK, BG_CARD, BG_BORDER, ACCENT_BLUE, ACCENT_GREEN, ACCENT_RED,
     TEXT_MAIN, TEXT_MUTED, TEXT_WHITE, MODEL_COLORS,
 )
-from ..core import scale_input
+from ..data import scale_input
 
 
 class RealTestWindow:

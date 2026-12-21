@@ -7,11 +7,10 @@ import json
 import time
 from types import SimpleNamespace
 
-from . import plots
+from . import reports as plots
 from .config import MODEL_NAMES, RANDOM_STATE, get_output_dir
-from .core import (
-    load_csv, split_and_scale, apply_smote, get_model, evaluate, pick_winner,
-)
+from .data import load_csv, split_and_scale, apply_smote
+from .models import get_model, evaluate, pick_winner
 
 
 def run_analysis(csv_path, out_dir=None, models=None, use_smote=True,

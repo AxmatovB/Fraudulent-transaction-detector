@@ -10,16 +10,15 @@ from tkinter import ttk, filedialog, messagebox
 
 from sklearn.metrics import confusion_matrix
 
-from .. import plots
-from ..config import (
+from .. import reports as plots
+from ..config import RANDOM_STATE, get_output_dir
+from ..data import load_csv, split_and_scale, apply_smote
+from ..models import get_model, evaluate, pick_winner
+from ..reports import PLOT_FILES
+from ..theme import (
     BG_DARK, BG_CARD, BG_BORDER, ACCENT_BLUE, ACCENT_GREEN, ACCENT_RED,
     ACCENT_YELL, ACCENT_PURP, TEXT_MAIN, TEXT_MUTED, TEXT_WHITE,
-    RANDOM_STATE, get_output_dir,
 )
-from ..core import (
-    load_csv, split_and_scale, apply_smote, get_model, evaluate, pick_winner,
-)
-from ..plots import PLOT_FILES
 from .gallery import GalleryWindow
 from .real_test import RealTestWindow
 
